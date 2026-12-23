@@ -1,0 +1,10 @@
+.git/
+.github/
+.omc/
+.next/
+node_modules/
+docs/
+.env*
+*.md
+next-env.d.ts
+*.tsbuildinfo

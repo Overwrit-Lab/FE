@@ -1,0 +1,7 @@
+# compose.yaml에 덧붙여 쓴다. 실행 명령은 README에 있다.
+services:
+  test:
+    build:
+      context: .
+      target: build
+    command: ["npm", "run", "check"]
