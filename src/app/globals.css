@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+/* 테마 색과 글꼴은 이 변수로만 바꾼다. */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --font-body: system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
