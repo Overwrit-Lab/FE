@@ -1,0 +1,16 @@
+# AI 도구
+.omc/
+
+# 시크릿
+.env*
+!.env.example
+
+# 의존성, 빌드
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# IDE
+.idea/
+.vscode/
