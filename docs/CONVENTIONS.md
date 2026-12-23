@@ -74,7 +74,8 @@ git switch -c "feat/#3/글-발행"
 
 ### 2.5 커밋
 
-- **제목 한 줄만** 쓴다. 본문은 쓰지 않는다. 예: `글 발행 규칙 추가`
+- **제목 한 줄만** 쓴다. 본문은 쓰지 않는다. 형식: `<type>: <제목>`. 예: `feat: 글 발행 규칙 추가`
+- `<type>` 은 2.2절의 유형을 소문자로 쓴다(`feat`, `fix`, `refactor`, `docs`, `chore`, `hotfix`). 커밋 내용에 맞춰 고르며, 브랜치 유형과 달라도 된다.
 - **`Co-Authored-By` 줄을 넣지 않는다.** AI 도구가 기본으로 붙이는 경우에도 지운다.
 
 ### 2.6 PR
@@ -100,6 +101,7 @@ gh pr create --title "[FEAT] 글 발행" --body-file pr.md --base dev --assignee
 | 프레임워크 | Next.js 16 (App Router), React 19 | |
 | 언어 | TypeScript | `strict`, `any` 금지 |
 | 에디터 | BlockNote | 이름에 `xl` 이 붙은 패키지는 GPL-3.0이므로 라이선스 확인 없이 넣지 않는다 |
+| 수식 | KaTeX | 에디터(`@blocknote/math-block`)와 공개 글이 같은 버전을 쓴다. `katex` 버전을 따로 올리지 않는다 |
 | 스타일 | Tailwind CSS 4 | 테마 색과 글꼴은 CSS 변수로 둔다 |
 | 서버 데이터 | 서버 컴포넌트, TanStack Query | 서버 컴포넌트가 기본. TanStack Query는 브라우저에서 갱신할 때만 쓴다 |
 | API 타입 | openapi-typescript | BE의 OpenAPI에서 생성 |
@@ -156,6 +158,7 @@ src/
 
 - 블록은 기획서의 11종만 둔다: 제목, 본문, 목록, 이미지, 인용, 코드, 링크, 표, 수식, 논문 카드, 실행 근거 카드.
 - **저장 형식의 원본은 블록 JSON이다.** HTML과 마크다운은 여기서 만들어 낸다. 변환은 BE가 아니라 FE가 맡는다.
+- 저장 형식과 마크다운 변환에서 사라지는 내용은 [블록 형식](BLOCKS.md)에 적는다.
 - 저장할 때 스키마 버전을 함께 보낸다. 블록 속성을 바꾸면 BE의 블록 정의도 함께 바꾼다.
 - 마크다운으로 내보낼 때 손실되는 내용은 사용자에게 알리고, 손실 없는 JSON 내보내기를 함께 제공한다.
 - HTML과 스크립트 입력은 막는다. `dangerouslySetInnerHTML` 은 쓰지 않는다. 수식이나 코드 강조에 꼭 필요하면 정화한 값만 넣고 PR에 이유를 적는다.
@@ -272,10 +275,10 @@ GitHub Actions를 쓴다(`.github/workflows/ci.yml`). `dev`·`main` 으로 가�
 
 ## 10. 처음 한 번 할 일
 
-- [ ] `main` 에 첫 커밋을 올리고 `dev` 를 만들어 기본 브랜치로 지정
+- [x] `main` 에 첫 커밋을 올리고 `dev` 를 만들어 기본 브랜치로 지정
 - [x] 2.2절의 라벨 생성
 - [x] Next.js 뼈대, `Dockerfile`, Compose 파일, `.gitignore`, `.gitattributes`, `.env.example`
-- [ ] BlockNote로 수식, 논문 카드, 실행 근거 카드의 저장과 변환을 먼저 시험
+- [x] BlockNote로 수식, 논문 카드, 실행 근거 카드의 저장과 변환을 먼저 시험
 - [x] `ci.yml` 추가
-- [ ] 브랜치 보호 규칙 설정(8절)
+- [x] 브랜치 보호 규칙 설정(8절)
 - [x] README에 실행 절차를 쓰고 이 문서를 링크
